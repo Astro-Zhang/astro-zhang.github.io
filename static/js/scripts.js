@@ -1,66 +1,49 @@
+const sections = ['home', 'publications', 'education', 'awards', 'service', 'blog'];
 
+async function fetchText(path) {
+    const response = await fetch(path, { cache: 'no-cache' });
+    if (!response.ok) {
+        throw new Error(`Could not load ${path} (${response.status})`);
+    }
+    return response.text();
+}
 
-const content_dir = 'contents/'
-const config_file = 'config.yml'
-const section_names = ['home', 'publications', 'education', 'awards', 'service', 'blog']
-const cache_bust = `v=${Date.now()}`
+async function loadConfig() {
+    try {
+        const config = jsyaml.load(await fetchText('contents/config.yml'));
+        for (const [id, value] of Object.entries(config)) {
+            const element = document.getElementById(id);
+            if (element) element.textContent = value;
+        }
+    } catch (error) {
+        console.error(error);
+    }
+}
 
+async function loadSection(name) {
+    const section = document.getElementById(`${name}-md`);
+    try {
+        const markdown = await fetchText(`contents/${name}.md`);
+        section.innerHTML = marked.parse(markdown);
+    } catch (error) {
+        section.textContent = 'This section could not be loaded.';
+        console.error(error);
+    }
+}
 
-window.addEventListener('DOMContentLoaded', event => {
-
-    // Activate Bootstrap scrollspy on the main nav element
-    const mainNav = document.body.querySelector('#mainNav');
-    if (mainNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#mainNav',
-            offset: 74,
-        });
-    };
-
-    // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
-            }
-        });
-    });
-
-
-    // Yaml
-    fetch(`${content_dir}${config_file}?${cache_bust}`)
-        .then(response => response.text())
-        .then(text => {
-            const yml = jsyaml.load(text);
-            Object.keys(yml).forEach(key => {
-                try {
-                    document.getElementById(key).innerHTML = yml[key];
-                } catch {
-                    console.log("Unknown id and value: " + key + "," + yml[key].toString())
-                }
-
-            })
-        })
-        .catch(error => console.log(error));
-
-
-    // Marked
-    marked.use({ mangle: false, headerIds: false })
-    section_names.forEach((name, idx) => {
-        fetch(`${content_dir}${name}.md?${cache_bust}`)
-            .then(response => response.text())
-            .then(markdown => {
-                const html = marked.parse(markdown);
-                document.getElementById(name + '-md').innerHTML = html;
-            }).then(() => {
-                // MathJax
-                MathJax.typeset();
-            })
-            .catch(error => console.log(error));
-    })
-
-}); 
+const initialHash = window.location.hash;
+loadConfig();
+marked.use({ mangle: false, headerIds: false });
+Promise.all(sections.map(loadSection)).then(async () => {
+    if (MathJax.startup?.promise) {
+        try {
+            await MathJax.startup.promise;
+            await MathJax.typesetPromise();
+        } catch (error) {
+            console.error(error);
+        }
+    }
+    if (initialHash && initialHash === window.location.hash) {
+        document.getElementById(initialHash.slice(1))?.scrollIntoView();
+    }
+});

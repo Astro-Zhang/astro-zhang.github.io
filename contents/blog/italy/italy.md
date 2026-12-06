@@ -1,6 +1,6 @@
-# A Journey Through Italy: Rome and Florence
+# A Journey Through Italy: Rome and Florence (Nov 2026)
 
-Rome and Florence show two different sides of Italy. Rome is monumental and full of layers; Florence feels more intimate, with Renaissance art and architecture woven into the everyday streetscape. Together, they make a memorable journey through history, art, and city life.
+<!-- Rome and Florence show two different sides of Italy. Rome is monumental and full of layers; Florence feels more intimate, with Renaissance art and architecture woven into the everyday streetscape. Together, they make a memorable journey through history, art, and city life.
 
 ## Rome: beneath the Pantheon
 
@@ -18,4 +18,4 @@ What stays with me about Florence is how naturally art and daily life share the 
 
 ## Two cities, one journey
 
-Rome impresses with its scale and layers of history, while Florence draws you in through its intimate streets and artistic character. Seeing both makes Italy feel wonderfully varied: every city has its own pace, and every walk offers a new way to experience it.
+Rome impresses with its scale and layers of history, while Florence draws you in through its intimate streets and artistic character. Seeing both makes Italy feel wonderfully varied: every city has its own pace, and every walk offers a new way to experience it. -->
