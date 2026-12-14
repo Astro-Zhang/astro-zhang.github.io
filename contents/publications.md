@@ -1,5 +1,9 @@
 ### Preprint / Under Review
 
+- <strong class="publication-title">Depicting Proteins in Cells: Sequence-Conditioned Generation of Subcellular Localization Images.</strong> <a class="publication-link" href="https://arxiv.org/abs/2612.10350">Paper</a>\
+  <span class="publication-authors"><strong>Yuhang Zhang</strong>, Bo Li, Lawrence Minghao Sun, Keyan Ding, Peilin Chen, Yufan Wang, Can Lin, Shiqi Wang, Qi Song, Yang Zhang.</span>\
+  <span class="publication-venue">*Preprint* (arXiv:2612.10350), 2026.</span>
+
 - <strong class="publication-title">DECO: A Scalable and Lightweight Dual-Expert Collaboration Framework for Protein Fitness Landscape Prediction.</strong>\
   <span class="publication-authors"><strong>Yuhang Zhang</strong>, Tianhe Zhang, Keyan Ding, Peilin Chen, Hanwei Zhu, Qi Song, Shiqi Wang.</span>\
   <span class="publication-venue">Under Review, 2026. </span>
